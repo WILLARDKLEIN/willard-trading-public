@@ -1,0 +1,11 @@
+# Track A — Tradier autonomous watchlist.
+# DEPRECATED as primary signal source. Womack scanner (daemon/scanner_womack.py)
+# now drives Tradier autonomous trades from analyst-revision signals across
+# the S&P 500 universe (config/universe_sp500.txt).
+#
+# Entries below are kept empty so monitor.py's trigger-based path doesn't
+# fire any Tradier orders. All Tradier trades come from the Womack scanner.
+
+dip_buy: []
+bounce: []
+profit_take: []

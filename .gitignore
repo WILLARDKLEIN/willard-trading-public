@@ -1,0 +1,41 @@
+# Secrets — NEVER commit
+secrets/.env
+secrets/*.key
+secrets/*.token
+secrets/*.pem
+
+# Runtime data — local-only state, never push
+logs/
+*.jsonl
+*.json
+!secrets/.env.example
+!config/*.yaml
+!**/INDEX.md
+!**/strategies/*.md
+!**/learnings/*.md
+!**/backtests/*.md
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Old config file
+config/watchlist.yaml.deprecated
+
+# Trained model artifacts — rebuilt by tools/train_pead.py
+models/

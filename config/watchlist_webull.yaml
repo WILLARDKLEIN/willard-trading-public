@@ -1,0 +1,77 @@
+dip_buy:
+- ticker: LITE
+  trigger: 980.0
+  thesis: Photonics, sold from IRA, regret
+  poll_note: Monitor 2-3% away from $980 trigger. High conviction regret-buy thesis.
+- ticker: COHR
+  trigger: 370.0
+  thesis: Photonics, partial trim in IRA
+- ticker: MRVL
+  trigger: 170.0
+  thesis: AI custom silicon
+- ticker: LRCX
+  trigger: 275.0
+  thesis: Semi equipment
+- ticker: META
+  trigger: 680.0
+  thesis: Portfolio gap-filler
+bounce:
+- ticker: PYPL
+  trigger: 55.0
+  thesis: Deeply oversold, fundamentals intact
+- ticker: COIN
+  trigger: 200.0
+  thesis: Crypto correlation, bounces hard
+- ticker: KKR
+  trigger: 130.0
+  thesis: Private equity, AI fear overdone
+- ticker: CRM
+  trigger: 175.0
+  thesis: Software disruption fear
+profit_take:
+- ticker: QCOM
+  trigger: 230.0
+  action: Sell 5-10 shares
+- ticker: INTC
+  trigger: 130.0
+  action: Sell 8-10 shares
+- ticker: AMD
+  trigger: 475.0
+  action: Sell 2-3 shares
+- ticker: NVDA
+  trigger: 250.0
+  action: Sell 3-5 shares
+holdings_margin:
+- NVDA
+- AMD
+- QCOM
+- INTC
+- QQQ
+- FIX
+- GOOGL
+- ORCL
+- LRCX
+- MRVL
+- JNJ
+- IVV
+- AVGO
+- CSCO
+holdings_ira:
+- GOOG
+- COHR
+- MRVL
+blacklist_recent_sells:
+- ZS
+- NOW
+- CRWD
+- IBM
+- MU
+- TSM
+- STX
+- ETN
+- BE
+- HAL
+- SNDK
+- QBTS
+- IONQ
+- RGTI

@@ -1,0 +1,35 @@
+# Adaptive scan heat bands
+# distance_pct = abs(price - trigger) / trigger
+# Loop picks the band the ticker falls into; sets next poll delay.
+
+heat_bands:
+  hot:
+    max_distance_pct: 0.02   # within 2% of trigger
+    poll_seconds: 30
+  warm:
+    max_distance_pct: 0.05
+    poll_seconds: 120
+  cool:
+    max_distance_pct: 0.10
+    poll_seconds: 600
+  cold:
+    max_distance_pct: 1.00
+    poll_seconds: 1800
+
+# Alert dedup — once fired, suppress same alert for this many seconds
+alert_cooldown_seconds: 1800
+
+# Stop-loss / profit watcher for held positions
+position_monitor:
+  stop_loss_pct: 0.08            # alert if down 8% from cost basis
+  trailing_stop_pct: 0.10        # alert if down 10% from session high
+  near_stop_warn_pct: 0.02       # warn when within 2% of stop-loss
+
+# Market hours (ET) — daemon idles outside these
+market_open: "09:30"
+market_close: "16:00"
+premarket_brief: "08:00"
+eod_review: "17:00"
+
+# Adaptive learning — EOD review may tune these
+last_tuned: 2026-05-14

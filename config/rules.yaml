@@ -1,0 +1,30 @@
+# Discipline rules from handoff §7
+# Daemon enforces hard rules pre-alert; soft rules surface as warnings.
+
+hard_rules:
+  no_trade_first_15min: true        # no buy alerts 9:30-9:45 ET
+  limit_orders_only: true            # alert text always says "limit order"
+  max_new_positions_per_week: 1      # additions to existing don't count
+  require_stop_loss_on_buy: true     # buy alerts include stop suggestion
+  max_chase_above_trigger_pct: 0.03  # 3% above trigger = stop alerting
+  no_fomo_news_move_pct: 0.05        # if price moved >5% on news, suppress
+
+soft_rules:
+  cash_floor_pct: 0.10               # warn if cash <10%
+  max_position_pct: 0.20             # warn if any position >20%
+  max_sector_pct: 0.50               # warn if sector >50%
+  require_sunday_plan: true          # Monday alerts ask for plan ref
+  no_new_position_pre_earnings_hours: 48
+
+# Anti-FOMO checklist — daemon includes in every buy alert
+buy_checklist:
+  - On pre-defined watchlist?
+  - Hit target, or chasing?
+  - Held cash >=48h since last trade?
+  - One-sentence thesis ready?
+  - Stop-loss + profit target set?
+
+# Same-day flip override (your hybrid mode)
+# Allow same-ticker buy+sell same session up to N times per rolling 5 business days
+# Below PDT threshold (4) keeps margin account safe.
+day_trade_budget_per_5_business_days: 3

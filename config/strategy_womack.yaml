@@ -1,0 +1,21 @@
+# Womack analyst-revision drift strategy params.
+# Tune after first 2 weeks of paper results.
+
+# Signal sensitivity
+min_pt_raise_pct: 0.10        # price-target raise >= 10% counts
+min_upgrades_delta: 1         # at least 1 new bullish rec
+score_threshold: 1.0          # min combined score to fire
+
+# Filters
+require_above_20d_sma: true   # trend filter
+min_price: 5.0                # avoid penny stocks
+max_price: 2000.0             # skip Berkshire / NVR class
+
+# Bracket sizing
+stop_atr_mult: 1.5            # stop = entry - 1.5*ATR(14)
+take_atr_mult: 2.0            # take = entry + 2.0*ATR(14)
+target_position_pct: 0.10     # 10% of equity per trade
+hold_days_max: 5
+
+# Cold-start: seed snapshot only on first scan; don't fire alerts
+cold_start_silent: true

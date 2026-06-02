@@ -1,0 +1,25 @@
+# Track A (autonomous Tradier) safety governor.
+# Daemon checks these limits BEFORE every auto-submit.
+# Hitting a hard limit blocks the trade and pings Telegram with the reason.
+
+# Hard caps — block trade if exceeded
+max_trades_per_day: 5
+max_position_pct: 0.10        # one position max 10% of account equity
+max_total_exposure_pct: 0.50  # all positions sum max 50% of account equity
+daily_loss_kill_switch_pct: -0.03   # -3% from session start blocks new buys
+
+# Cool-off — once a buy fires, wait this long before next buy (any ticker)
+min_seconds_between_buys: 600
+
+# Same-day flip cap — under PDT threshold
+max_day_trades_per_5_business_days: 3
+
+# Anti-stupidity — if a trigger keeps re-firing (whipsaw), suppress
+max_retriggers_per_ticker_per_day: 2
+
+# Cash floor — never drop available cash below this fraction
+cash_floor_pct: 0.20  # keep at least 20% cash
+
+# Quiet hours — agent won't auto-trade in these windows (ET)
+quiet_first_minutes_after_open: 15
+quiet_last_minutes_before_close: 10
